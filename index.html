@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hunter Law | Criminal Defense Attorneys</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      background: #f5f5f3;
+    }
+
+    .hero-bg {
+      background:
+      radial-gradient(circle at top right, rgba(255,255,255,.08), transparent 30%),
+      linear-gradient(to right, rgba(0,0,0,.90), rgba(0,0,0,.72)),
+      url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+      min-height: 100svh;
+      position: relative;
+    }
+
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+      linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 50px 50px;
+      mask-image: linear-gradient(to bottom, transparent, black);
+    }
+
+    .glass {
+      backdrop-filter: blur(16px);
+      background: rgba(15,15,15,.55);
+      border: 1px solid rgba(255,255,255,.08);
+      box-shadow: 0 10px 40px rgba(0,0,0,.25);
+    }
+
+    .fade-up {
+      animation: fadeUp 1s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card-hover {
+      transition: all .45s cubic-bezier(.17,.67,.2,1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-hover::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,.4), transparent);
+      opacity: 0;
+      transition: .4s ease;
+    }
+
+    .card-hover:hover::before {
+      opacity: 1;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 30px 60px rgba(0,0,0,.12);
+    }
+
+    .gold-line {
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(to right, #d4af37, transparent);
+      border-radius: 999px;
+      margin-top: 18px;
+    }
+
+    .floating-blur {
+      position: absolute;
+      width: 350px;
+      height: 350px;
+      background: rgba(212,175,55,.12);
+      filter: blur(100px);
+      border-radius: 999px;
+      z-index: 0;
+    }
+
+    .section-title {
+      letter-spacing: -.04em;
+      line-height: 1;
+    }
+
+    .premium-btn {
+      position: relative;
+      overflow: hidden;
+      transition: .35s ease;
+    }
+
+    .premium-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to right, transparent, rgba(255,255,255,.4), transparent);
+      transition: .7s ease;
+    }
+
+    .premium-btn:hover::before {
+      left: 120%;
+    }
+
+    .premium-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .mobile-menu {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .mobile-menu.active {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#f5f5f3] text-gray-900 antialiased">
+
+  <!-- Navbar -->
+  <header class="fixed top-0 left-0 w-full z-50 px-3 sm:px-5 pt-3">
+    <div class="max-w-7xl mx-auto glass rounded-2xl sm:rounded-full text-white shadow-2xl">
+      <div class="flex justify-between items-center px-5 py-4">
+
+        <div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-wide">HUNTER LAW</h1>
+          <p class="text-gray-300 text-xs sm:text-sm">Criminal Defense Attorneys</p>
+        </div>
+
+        <nav class="hidden md:flex gap-8 text-sm font-medium items-center">
+          <a href="#about" class="hover:text-gray-300 transition">About</a>
+          <a href="#practice" class="hover:text-gray-300 transition">Practice Areas</a>
+          <a href="#results" class="hover:text-gray-300 transition">Results</a>
+          <a href="#contact" class="hover:text-gray-300 transition">Contact</a>
+
+          <a href="#contact" class="bg-white text-black px-5 py-2 rounded-full font-semibold hover:bg-gray-200 transition">
+            Free Consultation
+          </a>
+        </nav>
+
+        <button id="menuBtn" class="md:hidden text-3xl">
+          ☰
+        </button>
+      </div>
+
+      <div id="mobileMenu" class="mobile-menu flex-col gap-5 px-6 pb-6 md:hidden text-lg font-medium">
+        <a href="#about">About</a>
+        <a href="#practice">Practice Areas</a>
+        <a href="#results">Results</a>
+        <a href="#contact">Contact</a>
+
+        <a href="#contact" class="bg-white text-black text-center py-3 rounded-2xl font-bold mt-2">
+          Free Consultation
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero-bg flex items-center justify-center text-white text-center px-5 py-32 sm:px-6">
+    <div class="max-w-5xl fade-up">
+      <p class="uppercase tracking-[0.4em] text-gray-300 mb-6 text-sm">
+        Trusted Criminal Defense Representation
+      </p>
+
+      <h2 class="text-4xl sm:text-5xl md:text-7xl font-extrabold leading-tight mb-6 tracking-tight">
+        Protecting Your Rights.<br>
+        Defending Your Future.
+      </h2>
+
+      <p class="text-lg md:text-xl text-gray-300 leading-relaxed max-w-3xl mx-auto mb-10">
+        Hunter Law provides aggressive criminal defense strategies for clients facing serious charges. When your future is on the line, experience matters.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+        <a href="#contact" class="premium-btn bg-white text-black px-8 py-4 rounded-2xl font-bold hover:bg-gray-200 transition shadow-2xl">
+          Schedule Consultation
+        </a>
+
+        <a href="#practice" class="premium-btn border border-white px-8 py-4 rounded-2xl font-bold hover:bg-white hover:text-black transition">
+          Practice Areas
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-20 sm:py-28 bg-white relative overflow-hidden">
+    <div class="floating-blur top-0 left-[-120px]"></div>
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+
+      <div>
+        <p class="uppercase tracking-[0.3em] text-gray-500 text-sm mb-4">
+          About Hunter Law
+        </p>
+
+        <h3 class="section-title text-4xl md:text-6xl font-extrabold mb-6 leading-tight">
+          Experienced Criminal Defense You Can Trust
+        </h3>
+
+        <p class="text-gray-600 text-lg leading-relaxed mb-6">
+          Hunter Law is committed to defending individuals accused of criminal offenses with professionalism, integrity, and relentless advocacy.
+        </p>
+
+        <p class="text-gray-600 text-lg leading-relaxed mb-8">
+          From misdemeanors to major felony cases, our team works tirelessly to protect your rights and achieve the strongest possible outcome.
+        </p>
+
+        <div class="grid grid-cols-2 gap-6">
+          <div class="bg-gray-100 rounded-2xl p-6 shadow-sm">
+            <h4 class="text-3xl font-bold mb-2">500+</h4>
+            <p class="text-gray-600">Cases Handled</p>
+          </div>
+
+          <div class="bg-gray-100 rounded-2xl p-6 shadow-sm">
+            <h4 class="text-3xl font-bold mb-2">24/7</h4>
+            <p class="text-gray-600">Availability</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-br from-black via-[#121212] to-[#1d1d1d] rounded-[2rem] p-10 text-white shadow-2xl border border-white/10 relative overflow-hidden">
+        <h4 class="text-3xl font-bold mb-6">Why Choose Hunter Law</h4>
+
+        <div class="space-y-6">
+          <div>
+            <h5 class="text-xl font-semibold mb-2">Strategic Defense</h5>
+            <p class="text-gray-300">
+              Every case receives a personalized legal strategy focused on winning results.
+            </p>
+          </div>
+
+          <div>
+            <h5 class="text-xl font-semibold mb-2">Aggressive Advocacy</h5>
+            <p class="text-gray-300">
+              We fight tirelessly inside and outside the courtroom.
+            </p>
+          </div>
+
+          <div>
+            <h5 class="text-xl font-semibold mb-2">Clear Communication</h5>
+            <p class="text-gray-300">
+              Clients stay informed and supported through every step of the legal process.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Practice Areas -->
+  <section id="practice" class="py-20 sm:py-24 bg-gray-100">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="text-center mb-16 relative z-10">
+        <p class="uppercase tracking-[0.3em] text-gray-500 text-sm mb-4">
+          Practice Areas
+        </p>
+
+        <h3 class="section-title text-4xl md:text-6xl font-extrabold mb-6">
+          Criminal Defense Services
+        </h3>
+      </div>
+
+      <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-8">
+
+        <div class="bg-white rounded-[2rem] p-8 shadow-lg card-hover border border-gray-100">
+          <div class="w-14 h-14 bg-black text-white rounded-2xl flex items-center justify-center text-2xl font-bold mb-6">1</div>
+          <h4 class="text-2xl font-bold mb-4">Criminal Defense</h4>
+          <p class="text-gray-600">Aggressive representation for misdemeanor and felony charges.</p>
+        </div>
+
+        <div class="bg-white rounded-[2rem] p-8 shadow-lg card-hover border border-gray-100">
+          <div class="w-14 h-14 bg-black text-white rounded-2xl flex items-center justify-center text-2xl font-bold mb-6">2</div>
+          <h4 class="text-2xl font-bold mb-4">DUI & DWI</h4>
+          <p class="text-gray-600">Strategic defense against drunk driving allegations and license suspensions.</p>
+        </div>
+
+        <div class="bg-white rounded-[2rem] p-8 shadow-lg card-hover border border-gray-100">
+          <div class="w-14 h-14 bg-black text-white rounded-2xl flex items-center justify-center text-2xl font-bold mb-6">3</div>
+          <h4 class="text-2xl font-bold mb-4">Drug Crimes</h4>
+          <p class="text-gray-600">Experienced defense for possession, trafficking, and distribution cases.</p>
+        </div>
+
+        <div class="bg-white rounded-[2rem] p-8 shadow-lg card-hover border border-gray-100">
+          <div class="w-14 h-14 bg-black text-white rounded-2xl flex items-center justify-center text-2xl font-bold mb-6">4</div>
+          <h4 class="text-2xl font-bold mb-4">Juvenile Defense</h4>
+          <p class="text-gray-600">Protecting the futures of minors facing criminal accusations.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section id="results" class="py-20 sm:py-28 bg-black text-white relative overflow-hidden">
+    <div class="floating-blur bottom-[-100px] right-[-100px]"></div>
+    <div class="max-w-7xl mx-auto px-6 text-center">
+
+      <p class="uppercase tracking-[0.3em] text-gray-400 text-sm mb-4">
+        Proven Results
+      </p>
+
+      <h3 class="text-4xl md:text-5xl font-bold mb-16">
+        Results That Matter
+      </h3>
+
+      <div class="grid md:grid-cols-3 gap-8">
+
+        <div class="bg-gray-900 p-10 rounded-[2rem] border border-gray-800">
+          <h4 class="text-5xl font-bold mb-4">95%</h4>
+          <p class="text-gray-300 text-lg">Successful Resolutions</p>
+        </div>
+
+        <div class="bg-gray-900 p-10 rounded-[2rem] border border-gray-800">
+          <h4 class="text-5xl font-bold mb-4">15+</h4>
+          <p class="text-gray-300 text-lg">Years Experience</p>
+        </div>
+
+        <div class="bg-gray-900 p-10 rounded-[2rem] border border-gray-800">
+          <h4 class="text-5xl font-bold mb-4">24/7</h4>
+          <p class="text-gray-300 text-lg">Emergency Legal Support</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-20 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="text-center mb-16 relative z-10">
+        <p class="uppercase tracking-[0.3em] text-gray-500 text-sm mb-4">
+          Testimonials
+        </p>
+
+        <h3 class="section-title text-4xl md:text-6xl font-extrabold">
+          What Clients Say
+        </h3>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+
+        <div class="bg-gray-100 rounded-[2rem] p-8 shadow-md">
+          <p class="text-gray-700 text-lg leading-relaxed mb-6">
+            “Hunter Law fought for me every step of the way. Professional and confident representation.”
+          </p>
+          <h4 class="font-bold text-xl">Michael R.</h4>
+        </div>
+
+        <div class="bg-gray-100 rounded-[2rem] p-8 shadow-md">
+          <p class="text-gray-700 text-lg leading-relaxed mb-6">
+            “Excellent communication and incredible attention to detail during my case.”
+          </p>
+          <h4 class="font-bold text-xl">Sarah T.</h4>
+        </div>
+
+        <div class="bg-gray-100 rounded-[2rem] p-8 shadow-md">
+          <p class="text-gray-700 text-lg leading-relaxed mb-6">
+            “They achieved the best possible outcome for my situation. Highly recommended.”
+          </p>
+          <h4 class="font-bold text-xl">James L.</h4>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-20 sm:py-24 bg-gray-100">
+    <div class="max-w-5xl mx-auto px-6">
+
+      <div class="bg-white rounded-[2.5rem] shadow-2xl overflow-hidden grid lg:grid-cols-2">
+
+        <div class="bg-black text-white p-12">
+          <p class="uppercase tracking-[0.3em] text-gray-400 text-sm mb-4">
+            Contact Us
+          </p>
+
+          <h3 class="text-4xl font-bold mb-8">
+            Free Consultation
+          </h3>
+
+          <div class="space-y-6 text-lg">
+            <div>
+              <p class="text-gray-400">Phone</p>
+              <p>(555) 123-4567</p>
+            </div>
+
+            <div>
+              <p class="text-gray-400">Email</p>
+              <p>info@hunterlaw.com</p>
+            </div>
+
+            <div>
+              <p class="text-gray-400">Office</p>
+              <p>123 Justice Avenue<br>New York, NY 10001</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-12">
+          <form class="space-y-6">
+
+            <div>
+              <label class="block text-sm font-semibold mb-2">Full Name</label>
+              <input type="text" placeholder="Enter your name" class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black">
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold mb-2">Email Address</label>
+              <input type="email" placeholder="Enter your email" class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black">
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold mb-2">Phone Number</label>
+              <input type="tel" placeholder="Enter your number" class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black">
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold mb-2">How Can We Help?</label>
+              <textarea rows="5" placeholder="Describe your legal matter" class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black"></textarea>
+            </div>
+
+            <button class="w-full bg-black text-white py-4 rounded-2xl font-bold hover:bg-gray-800 transition">
+              Request Consultation
+            </button>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black text-white py-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+
+      <div>
+        <h4 class="text-2xl font-bold">HUNTER LAW</h4>
+        <p class="text-gray-400">Criminal Defense Attorneys</p>
+      </div>
+
+      <p class="text-gray-400 text-sm text-center md:text-right">
+        © 2026 Hunter Law. All Rights Reserved.
+      </p>
+
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('active');
+    });
+
+    document.querySelectorAll('#mobileMenu a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('active');
+      });
+    });
+  </script>
+</body>
+</html>
